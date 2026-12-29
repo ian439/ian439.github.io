@@ -1,25 +1,30 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta http-equiv="Cache-Control" content="no-cache, must-revalidate" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Alata&display=swap"
-      rel="stylesheet"
-    />
-    <title>Ian Malone · Selected Work</title>
-    <meta
-      name="description"
-      content="Ian Malone, designer and photographer. Mega (app & brand), The Dirtbag Rag magazine, web design, and photography."
-    />
-    <script type="module" crossorigin src="./assets/index-D_YFeSbO.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-WeLE4Fyw.css">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ian Malone is at ianmalone.com</title>
+    <link rel="canonical" href="https://ianmalone.com/" />
+    <script>
+      // The old site kept its pages after a #. Send each one to the same page on
+      // ianmalone.com, or to the closest one when that page is gone.
+      (function () {
+        var photo = ["climbing", "nova", "farm", "events", "spaces", "portrait", "gardens"];
+        var design = ["mega", "dbr", "chandler", "monarch"];
+        var gonePhoto = ["travel", "world", "people"];
+        var p = location.hash.replace(/^#\/?/, "").split(/[/?#]/);
+        var to = "";
+        if (photo.indexOf(p[1]) >= 0) to = "photo/" + p[1];
+        else if (design.indexOf(p[1]) >= 0) to = "design/" + p[1];
+        else if (p[0] === "photo" || gonePhoto.indexOf(p[1]) >= 0) to = "photo";
+        else if (p[0] === "design" || p[0] === "work") to = "design";
+        else if (p[0] === "contact" || p[0] === "about") to = "contact";
+        location.replace("https://ianmalone.com/" + to);
+      })();
+    </script>
+    <meta http-equiv="refresh" content="0; url=https://ianmalone.com/" />
   </head>
   <body>
-    <div id="root"></div>
+    <p>Ian Malone's site is now <a href="https://ianmalone.com/">ianmalone.com</a>.</p>
   </body>
 </html>
